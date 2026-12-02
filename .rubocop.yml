@@ -1,12 +1,15 @@
 # see https://github.com/bbatsov/rubocop/blob/master/manual/cops_style.md
-# require (not plugins): RuboCop < 1.72 treats `plugins:` as an unknown department.
+# rubocop-capybara, rubocop-factory_bot, rubocop-rake, and rubocop-rspec_rails stay unloaded.
+# factory_bot and rspec_rails need a RuboCop update on MAIN.
+# RuboCop >= 1.72 loads these extensions as plugins. Older RuboCop treats `plugins:` as an
+# unknown department, so bass (1.67) must keep `require:`.
+<% if Gem::Version.new(RuboCop::Version.version) >= Gem::Version.new('1.72.0') %>
+plugins:
+<% else %>
 require:
-  # - rubocop-capybara
-  # - rubocop-factory_bot  # requires RuboCop update on MAIN
+<% end %>
   - rubocop-rails
-  # - rubocop-rake
   - rubocop-rspec
-  # - rubocop-rspec_rails  # requires RuboCop update on MAIN
   - rubocop-performance
 
 # The following changes override RuboCop’s default config https://github.com/rubocop/rubocop/blob/master/config/default.yml
